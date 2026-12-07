@@ -30,10 +30,10 @@ export default function Skills() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
 
   const categoryIcons: Record<string, React.ReactNode> = {
-    Frontend: <Layout className="w-5 h-5" />,
-    Backend: <Server className="w-5 h-5" />,
-    "AI & Modern Development": <Cpu className="w-5 h-5" />,
-    "Tools, SEO & E-Commerce": <Wrench className="w-5 h-5" />,
+    "Frontend & Web": <Layout className="w-5 h-5" />,
+    "Backend & Databases": <Server className="w-5 h-5" />,
+    "AI, CMS & Cloud DevOps": <Cpu className="w-5 h-5" />,
+    "SEO, Analytics & E-Commerce": <Wrench className="w-5 h-5" />,
   };
 
   const filteredCategories =

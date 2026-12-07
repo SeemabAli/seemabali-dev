@@ -75,29 +75,29 @@ function useCountUp(target: string, duration = 1200) {
 const PILLARS = [
   {
     icon: Code,
-    title: "Modern Web Engineering",
+    title: "Frontend, Sitecore & Technical SEO",
     description:
-      "Building fast, maintainable, and type-safe frontends with Next.js App Router, React 19, TypeScript, and Tailwind CSS.",
+      "Building modular Next.js 15 & React architectures with Sitecore CMS / Content Hub, Schema.org structured data, and Core Web Vitals optimization.",
   },
   {
     icon: Cpu,
-    title: "AI Integration & Automation",
+    title: "AI & LLM Workflows",
     description:
-      "Bridging LLMs (OpenAI, LangChain) with robust backend services (FastAPI, Express) for intelligent user workflows.",
+      "Building scalable production apps with OpenAI API, Gemini API, LangChain, RAG, AI Agents, Vector DBs (Qdrant, Pinecone), and FastAPI.",
   },
   {
     icon: Layers,
-    title: "Full-Stack Architecture",
+    title: "Full-Stack & AWS Cloud",
     description:
-      "Designing scalable REST APIs, secure authentication flows, and structured MongoDB schemas tailored for growth.",
+      "Engineering MERN & Next.js backends with RBAC/NextAuth, TUS resumable uploads, AWS S3 & CloudFront edge delivery, and Docker CI/CD.",
   },
 ];
 
 const HIGHLIGHTS = [
-  "Pixel-perfect responsive UI",
-  "Modern AI API integrations",
-  "Scalable REST & microservices",
-  "Learning SEO & Shopify e-commerce",
+  "MERN, Next.js 15 & FastAPI",
+  "Sitecore CMS & Content Hub",
+  "Technical SEO, SEMrush & Schema.org",
+  "AWS S3/CloudFront & learning Shopify",
 ];
 
 const STAT_ICONS = [Layers, Code, GraduationCap, Zap];
@@ -210,14 +210,15 @@ export default function About() {
 
                 <p className="text-gray-400 text-sm leading-relaxed">
                   My software engineering journey blends formal Computer Science
-                  training with hands-on industry development at{" "}
-                  <span className="text-white font-medium">7 Kings Code LLC</span>,
-                  where I build enterprise React/Next.js interfaces and Sitecore
-                  solutions. Alongside full-stack and AI engineering, I&apos;m
+                  training with enterprise experience at{" "}
+                  <span className="text-white font-medium">7 Kings Code</span>{" "}
+                  (building CWS Workwear, Hygiene &amp; Healthcare platforms with
+                  Next.js, Sitecore CMS &amp; Content Hub) and{" "}
+                  <span className="text-white font-medium">Total Soft Solutions</span>.
+                  Alongside Technical SEO and AWS cloud delivery, I&apos;m also
                   actively learning{" "}
-                  <span className="text-white font-medium">SEO</span> and{" "}
-                  <span className="text-white font-medium">Shopify</span> to build
-                  search-optimized, high-converting e-commerce experiences.
+                  <span className="text-white font-medium">Shopify</span>{" "}
+                  e-commerce development.
                 </p>
 
                 {portfolioData.personal.location && (
