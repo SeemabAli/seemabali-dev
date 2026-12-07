@@ -23,6 +23,7 @@ const LEVEL_FILL: Record<string, number> = {
   Specialized: 95,
   Advanced: 88,
   Proficient: 72,
+  Learning: 45,
 };
 
 export default function Skills() {
@@ -32,7 +33,7 @@ export default function Skills() {
     Frontend: <Layout className="w-5 h-5" />,
     Backend: <Server className="w-5 h-5" />,
     "AI & Modern Development": <Cpu className="w-5 h-5" />,
-    "Tools & DevOps": <Wrench className="w-5 h-5" />,
+    "Tools, SEO & E-Commerce": <Wrench className="w-5 h-5" />,
   };
 
   const filteredCategories =

@@ -1,12 +1,11 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { motion, Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ExternalLink,
   Sparkles,
   ArrowUpRight,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Layers,
@@ -18,16 +17,6 @@ import SpotlightCard from "@/components/SpotlightCard";
 
 const ACCENT = "#ccff00";
 const ACCENT_RGB = "204,255,0";
-
-const lineContainerVariants: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.15, delayChildren: 0.1 } },
-};
-
-const lineVariants: Variants = {
-  hidden: { opacity: 0, x: -8 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.35, ease: "easeOut" } },
-};
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -105,111 +94,6 @@ export default function Projects() {
     carouselRef.current.scrollBy({ left: cardWidth + 24, behavior: "smooth" });
   };
 
-  // Live-typing terminal mockups, monochrome + lime, one per project id.
-  const renderProjectVisual = (project: Project) => {
-    const lines: { text: string; tone?: string }[] =
-      project.id === "codescry-ai"
-        ? [
-          { text: "✓ AST Parser: 42 files scanned" },
-          { text: "✓ Security Audit: 0 High Vulnerabilities" },
-          { text: "⚡ AI code smell detected in auth_controller.ts" },
-          { text: "➔ Generating auto-fix patch via GPT-4o-mini..." },
-        ]
-        : project.id === "lecture-timetable-system"
-          ? [
-            { text: "Mon 09:00  →  CS-401 (Room 3A)" },
-            { text: "Mon 11:30  →  SE-302 (Lab 2)" },
-            { text: "Tue 14:00  →  AI-505 (Hall B)" },
-            { text: "✓ 0 room or instructor conflicts detected" },
-          ]
-          : project.id === "attendance-management-system"
-            ? [
-              { text: "Department Attendance ....... 96.4% overall" },
-              { text: "Active Members ............... 120+" },
-              { text: "Leave Approvals ............... 100%" },
-              { text: "✓ Monthly PDF / CSV export ready" },
-            ]
-            : project.id === "bari-arabians"
-              ? [
-                { text: "✓ PostgreSQL DB: 10+ Stud records loaded" },
-                { text: "✓ Prisma ORM: Pedigree relations active" },
-                { text: "⚡ Next.js App Router: Dynamic horse profile" },
-                { text: "✓ Specification & lineage sheets ready" },
-              ]
-              : project.features.slice(0, 4).map((feat) => ({ text: `✓ ${feat}` }));
-
-    const tag =
-      project.id === "codescry-ai"
-        ? "codescry-engine // v2.4"
-        : project.id === "lecture-timetable-system"
-          ? "timetable-solver // constraint-engine"
-          : project.id === "attendance-management-system"
-            ? "attendance-analytics // mern"
-            : project.id === "bari-arabians"
-              ? "bari-stud // prisma-postgres"
-              : `${project.id} // ${project.technologies[0]?.toLowerCase() ?? "stack"}`;
-
-    return (
-      <div className="w-full h-48 sm:h-52 bg-black p-4 flex flex-col justify-between font-mono text-xs relative overflow-hidden border-b border-white/[0.08]">
-        <div
-          className="absolute top-0 right-0 w-48 h-48 rounded-full blur-2xl pointer-events-none"
-          style={{ background: `${ACCENT}14` }}
-        />
-
-        <div className="flex items-center justify-between border-b border-white/5 pb-2 relative z-10">
-          <div className="flex items-center gap-1.5">
-            <span
-              className="w-2.5 h-2.5 rounded-full animate-pulse"
-              style={{ backgroundColor: ACCENT }}
-            />
-            <span
-              className="w-2.5 h-2.5 rounded-full animate-pulse [animation-delay:0.2s]"
-              style={{ backgroundColor: ACCENT, opacity: 0.7 }}
-            />
-            <span
-              className="w-2.5 h-2.5 rounded-full animate-pulse [animation-delay:0.4s]"
-              style={{ backgroundColor: ACCENT, opacity: 0.45 }}
-            />
-            <span className="text-[11px] text-gray-500 ml-2">{tag}</span>
-          </div>
-          <span
-            className="w-1.5 h-1.5 rounded-full animate-pulse"
-            style={{ backgroundColor: ACCENT }}
-            aria-hidden="true"
-          />
-        </div>
-
-        <motion.div
-          variants={lineContainerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="space-y-1.5 text-[11px] text-gray-300 py-2 relative z-10"
-        >
-          {lines.map((line, i) => (
-            <motion.p key={i} variants={lineVariants}>
-              {line.text}
-              {i === lines.length - 1 && (
-                <span
-                  className="inline-block w-1.5 h-3 ml-1 align-middle animate-pulse"
-                  style={{ backgroundColor: ACCENT }}
-                  aria-hidden="true"
-                />
-              )}
-            </motion.p>
-          ))}
-        </motion.div>
-
-        <div className="flex items-center justify-between pt-2 border-t border-white/5 text-[10px] text-gray-500 relative z-10">
-          <span>{project.technologies[0]} Runtime</span>
-          <span className="font-bold" style={{ color: ACCENT }}>
-            {project.metrics?.[0]?.value ?? "Live"}
-          </span>
-        </div>
-      </div>
-    );
-  };
-
   return (
     <section id="projects" className="py-24 relative bg-transparent overflow-hidden">
       {/* Ambient background glow */}
@@ -283,11 +167,11 @@ export default function Projects() {
             onScroll={updateScrollState}
             className="flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory py-4 px-4 sm:px-6 lg:px-8 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden overscroll-x-contain touch-pan-y"
           >
-            {projects.map((project) => (
+            {projects.map((project, idx) => (
               <div
                 key={project.id}
                 data-project-card
-                className="snap-center sm:snap-start relative rounded-3xl w-[84vw] max-w-[360px] sm:w-[350px] lg:w-[385px] shrink-0 flex flex-col"
+                className="snap-center sm:snap-start relative rounded-3xl w-[84vw] max-w-[360px] sm:w-[340px] lg:w-[360px] shrink-0 flex flex-col"
               >
                 {/* Rotating gradient ring for featured projects */}
                 {project.featured && (
@@ -307,79 +191,57 @@ export default function Projects() {
                   spotlightRgb={ACCENT_RGB}
                   className="relative rounded-3xl border border-white/10 bg-[#080808] overflow-hidden h-full flex flex-col justify-between"
                 >
-                  <div className="flex flex-col flex-1">
-                    {renderProjectVisual(project)}
-
-                    {/* Card Body */}
-                    <div className="p-6 sm:p-7 space-y-4 flex-1 flex flex-col justify-between">
-                      <div className="space-y-3">
-                        {/* Category & Badge */}
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-mono font-medium" style={{ color: ACCENT }}>
-                            {project.category}
-                          </span>
-                          <span className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono text-gray-400">
-                            {project.badgeText}
-                          </span>
-                        </div>
-
-                        {/* Title & Tagline */}
-                        <div>
-                          <h3 className="text-xl font-bold text-white tracking-tight">
-                            {project.title}
-                          </h3>
-                          <p className="text-xs text-gray-400 mt-1 font-medium line-clamp-1">
-                            {project.tagline}
-                          </p>
-                        </div>
-
-                        {/* Description */}
-                        <p className="text-xs sm:text-sm text-gray-300 leading-relaxed line-clamp-3">
-                          {project.description}
-                        </p>
-
-                        {/* Key Features Bullet points */}
-                        <div className="space-y-1.5 pt-2">
-                          {project.features.slice(0, 3).map((feat, i) => (
-                            <div key={i} className="flex items-center gap-2 text-xs text-gray-400">
-                              <CheckCircle2
-                                className="w-3.5 h-3.5 shrink-0"
-                                style={{ color: ACCENT }}
-                              />
-                              <span className="truncate">{feat}</span>
-                            </div>
-                          ))}
-                        </div>
+                  {/* Minimal Card Body */}
+                  <div className="p-6 space-y-5 flex-1 flex flex-col justify-between">
+                    <div className="space-y-3">
+                      {/* Index & Category */}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-mono uppercase tracking-wider" style={{ color: ACCENT }}>
+                          {project.category}
+                        </span>
+                        <span className="text-[11px] font-mono text-gray-500">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
                       </div>
 
-                      {/* Tech Stack Pills */}
-                      <div className="flex flex-wrap gap-1.5 pt-4 mt-auto">
-                        {project.technologies.slice(0, 5).map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-2 py-1 rounded-lg bg-white/5 border border-white/[0.08] text-[11px] font-mono text-gray-300"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                        {project.technologies.length > 5 && (
-                          <span className="px-2 py-1 rounded-lg bg-white/[0.02] border border-white/5 text-[11px] font-mono text-gray-500">
-                            +{project.technologies.length - 5}
-                          </span>
-                        )}
-                      </div>
+                      {/* Title */}
+                      <h3 className="text-xl font-bold text-white tracking-tight leading-snug">
+                        {project.title}
+                      </h3>
+
+                      {/* Concise Description */}
+                      <p className="text-xs sm:text-sm text-gray-400 leading-relaxed line-clamp-2">
+                        {project.description}
+                      </p>
+                    </div>
+
+                    {/* Minimal Tech Stack Pills */}
+                    <div className="flex flex-wrap gap-1.5 pt-2">
+                      {project.technologies.slice(0, 4).map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-gray-300"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                      {project.technologies.length > 4 && (
+                        <span className="px-2 py-1 rounded-lg bg-white/[0.02] border border-white/5 text-[11px] font-mono text-gray-500">
+                          +{project.technologies.length - 4}
+                        </span>
+                      )}
                     </div>
                   </div>
 
                   {/* Card Footer Actions */}
-                  <div className="px-6 pb-6 pt-3 mt-auto flex items-center justify-between gap-2 border-t border-white/[0.06]">
+                  <div className="px-6 py-4 mt-auto flex items-center justify-between gap-2 border-t border-white/[0.06]">
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="text-xs font-semibold flex items-center gap-1.5 transition-colors hover:opacity-80 py-1"
+                      className="text-xs font-semibold flex items-center gap-1 transition-colors hover:opacity-80 py-1"
                       style={{ color: ACCENT }}
                     >
-                      <span>Deep Dive</span>
+                      <span>Details</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </button>
 
@@ -400,10 +262,10 @@ export default function Projects() {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-black transition-transform hover:scale-[1.03]"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-black transition-transform hover:scale-[1.03]"
                           style={{ backgroundColor: ACCENT }}
                         >
-                          <span>Live Demo</span>
+                          <span>Live</span>
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                       )}

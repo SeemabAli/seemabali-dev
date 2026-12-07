@@ -24,7 +24,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Seemab Ali | Software Engineer & Modern Web Developer",
   description:
-    "Portfolio of Seemab Ali — Modern Web Developer & Software Engineer specializing in React, Next.js, TypeScript, Tailwind CSS, full-stack architecture, and AI-powered web applications.",
+    "Portfolio of Seemab Ali — Modern Web Developer & Software Engineer specializing in React, Next.js, TypeScript, Tailwind CSS, full-stack architecture, AI-powered web applications, and actively learning SEO & Shopify.",
   keywords: [
     "Seemab Ali",
     "Software Engineer",
@@ -35,6 +35,8 @@ export const metadata: Metadata = {
     "Tailwind CSS",
     "AI Web Applications",
     "Full-Stack Developer",
+    "SEO",
+    "Shopify",
     "Pakistan",
     "Remote Developer",
   ],

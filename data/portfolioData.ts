@@ -30,7 +30,7 @@ export interface SkillCategory {
   color: string;
   skills: {
     name: string;
-    level: "Advanced" | "Proficient" | "Specialized";
+    level: "Advanced" | "Proficient" | "Specialized" | "Learning";
     badge?: string;
   }[];
 }
@@ -106,7 +106,7 @@ export const portfolioData = {
     heroBio:
       "I’m Seemab Ali, a Software Engineering graduate and modern web developer focused on building fast, scalable, and user-friendly web applications.",
     aboutBio:
-      "I engineer clean, performant, and intuitive web applications using React, Next.js, TypeScript, and full-stack architectures. With a strong foundation in Software Engineering and a passion for modern AI integrations, I bridge the gap between complex backend systems and delightful user interfaces.",
+      "I engineer clean, performant, and intuitive web applications using React, Next.js, TypeScript, and full-stack architectures. With a strong foundation in Software Engineering and a passion for modern AI integrations, I bridge the gap between complex backend systems and delightful user interfaces — while actively expanding my skills in SEO and Shopify e-commerce development.",
     location: "Pakistan (Remote / Worldwide)",
     email: "seemabali@proton.me",
     github: "https://github.com/seemabali",
@@ -163,8 +163,8 @@ export const portfolioData = {
       ],
     },
     {
-      title: "Tools & DevOps",
-      description: "Modern development workflows, version control, enterprise CMS, and cloud deployment.",
+      title: "Tools, SEO & E-Commerce",
+      description: "Modern development workflows, version control, cloud deployment, and active learning in SEO & Shopify.",
       iconName: "Wrench",
       color: "from-amber-500 to-orange-400",
       skills: [
@@ -174,11 +174,40 @@ export const portfolioData = {
         { name: "Sitecore CMS", level: "Proficient", badge: "Enterprise" },
         { name: "Vercel & Cloud Deployments", level: "Advanced" },
         { name: "MongoDB Atlas", level: "Proficient" },
+        { name: "SEO (Technical & On-Page)", level: "Learning", badge: "Learning" },
+        { name: "Shopify Development", level: "Learning", badge: "Learning" },
       ],
     },
   ] as SkillCategory[],
 
   projects: [
+    {
+      id: "bari-arabians",
+      title: "Bari-Arabians Stud Farm",
+      tagline: "Full-Stack Horse Listing Platform",
+      description:
+        "A full-stack horse listing and pedigree tracking platform built with Next.js, PostgreSQL, and Prisma.",
+      longDescription:
+        "A full-stack platform for a working stud farm to list and manage horses online. Built with Next.js and PostgreSQL via Prisma, it handles authenticated user access, pedigree and lineage tracking, and detailed per-horse specification pages, replacing what was previously an offline paper-based catalog.",
+      category: "Featured Work",
+      technologies: ["Next.js", "Tailwind CSS", "PostgreSQL", "Prisma"],
+      features: [
+        "User authentication and authorization",
+        "Horse listing and display",
+        "Pedigree and lineage tracking",
+        "Horse details and specifications",
+        "User profiles and settings",
+      ],
+      metrics: [
+        { label: "Uptime", value: "99.9%" },
+        { label: "Horses", value: "10+" },
+      ],
+      githubUrl: "https://github.com/SeemabAli/bari-arabians",
+      liveUrl: "https://bariarabians.vercel.app",
+      featured: true,
+      accentColor: "from-green-600 via-emerald-600 to-teal-600",
+      badgeText: "Featured Work",
+    },
     {
       id: "codescry-ai",
       title: "CodeScry AI",
@@ -287,31 +316,6 @@ export const portfolioData = {
       accentColor: "from-amber-600 via-orange-600 to-red-600",
       badgeText: "MERN Stack Application",
     },
-    {
-      id: "bari-arabians",
-      title: "Bari-Arabians Stud Farm",
-      tagline: "Full-Stack Horse Listing Platform",
-      description: "It is a horse listing platform built with NextJS and PostgreSQL",
-      longDescription:
-        "A full-stack platform for a working stud farm to list and manage horses online. Built with Next.js and PostgreSQL via Prisma, it handles authenticated user access, pedigree and lineage tracking, and detailed per-horse specification pages, replacing what was previously an offline paper-based catalog.",
-      category: "NextJS & Database Application",
-      technologies: ["NextJS", "Tailwind CSS", "PostgreSQL", "Prisma"],
-      features: [
-        "User authentication and authorization",
-        "Horse listing and display",
-        "Pedigree and lineage tracking",
-        "Horse details and specifications",
-        "User profiles and settings",
-      ],
-      metrics: [
-        { label: "Uptime", value: "99.9%" },
-        { label: "Horses", value: "10+" },
-      ],
-      githubUrl: "https://github.com/SeemabAli/bari-arabians",
-      featured: true,
-      accentColor: "from-green-600 via-emerald-600 to-teal-600",
-      badgeText: "NextJS & Database Application",
-    },
   ] as Project[],
 
   experience: [
@@ -375,7 +379,7 @@ export const portfolioData = {
   ] as EducationItem[],
 
   chatbot: {
-    name: "Seemab AI",
+    name: "AI Chatbot",
     subtitle: "Ask me anything about Seemab Ali's skills, projects, and background.",
     suggestedQuestions: [
       "Who is Seemab Ali?",

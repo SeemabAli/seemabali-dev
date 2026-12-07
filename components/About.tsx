@@ -25,18 +25,17 @@ const ACCENT_RGB = "204,255,0";
  * the element enters the viewport. Non-numeric values are returned as-is.
  */
 function useCountUp(target: string, duration = 1200) {
-  const [display, setDisplay] = useState("0");
-  const ref = useRef<HTMLDivElement>(null);
-  const hasRun = useRef(false);
-
   // Extract the numeric part and any trailing suffix ("1yr+" → num=1, suffix="yr+")
   const match = target.match(/^([0-9]+)(.*)$/);
   const numericValue = match ? parseInt(match[1], 10) : null;
   const suffix = match ? match[2] : "";
 
+  const [display, setDisplay] = useState(numericValue === null ? target : "0");
+  const ref = useRef<HTMLDivElement>(null);
+  const hasRun = useRef(false);
+
   useEffect(() => {
     if (numericValue === null) {
-      setDisplay(target);
       return;
     }
 
@@ -98,7 +97,7 @@ const HIGHLIGHTS = [
   "Pixel-perfect responsive UI",
   "Modern AI API integrations",
   "Scalable REST & microservices",
-  "Type-safe TypeScript architecture",
+  "Learning SEO & Shopify e-commerce",
 ];
 
 const STAT_ICONS = [Layers, Code, GraduationCap, Zap];
@@ -214,8 +213,11 @@ export default function About() {
                   training with hands-on industry development at{" "}
                   <span className="text-white font-medium">7 Kings Code LLC</span>,
                   where I build enterprise React/Next.js interfaces and Sitecore
-                  solutions. I&apos;m driven by the intersection of fast web rendering
-                  and modern AI agent capabilities.
+                  solutions. Alongside full-stack and AI engineering, I&apos;m
+                  actively learning{" "}
+                  <span className="text-white font-medium">SEO</span> and{" "}
+                  <span className="text-white font-medium">Shopify</span> to build
+                  search-optimized, high-converting e-commerce experiences.
                 </p>
 
                 {portfolioData.personal.location && (

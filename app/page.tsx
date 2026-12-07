@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import LighthouseBadge from "@/components/LighthouseBadge";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
@@ -62,6 +63,11 @@ export default function PortfolioPage() {
 
             {/* About Section with Stats */}
             <About />
+
+            {/* Lighthouse Chrome DevTools Certified Badges */}
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <LighthouseBadge />
+            </div>
 
             {/* Skills & Tech Stack Section */}
             <Skills />

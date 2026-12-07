@@ -34,11 +34,8 @@ export default function AIChatbot({ isOpen, onToggle }: AIChatbotProps) {
     {
       id: "welcome-1",
       role: "assistant",
-      content: `Hello! I am **${portfolioData.chatbot.name}**, ${portfolioData.personal.name}'s portfolio AI assistant. How can I help you explore his skills, projects, work experience, or availability today?`,
-      timestamp: new Date().toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
+      content: `Hello! I am **${portfolioData.chatbot.name}**, ${portfolioData.personal.name}'s dynamic AI assistant powered by Google Gemini. How can I help you explore his AI infrastructure, full-stack systems, or career background today?`,
+      timestamp: "Just now",
     },
   ]);
   const [inputValue, setInputValue] = useState("");
@@ -46,17 +43,18 @@ export default function AIChatbot({ isOpen, onToggle }: AIChatbotProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [isPastHero, setIsPastHero] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const lastMessageRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const msgCounterRef = useRef(100);
 
   const suggestedQuestions = portfolioData.chatbot.suggestedQuestions;
 
-  // Track if user has scrolled past the hero banner
+  // Show trigger button once scrolled past hero
   useEffect(() => {
     const handleScroll = () => {
       const heroElement = document.getElementById("hero");
       if (heroElement) {
         const heroBottom = heroElement.getBoundingClientRect().bottom;
-        // Show floating button when hero banner is ending/ended (or past 200px)
         setIsPastHero(heroBottom <= 200);
       } else {
         setIsPastHero(window.scrollY > 300);
@@ -73,27 +71,39 @@ export default function AIChatbot({ isOpen, onToggle }: AIChatbotProps) {
   };
 
   useEffect(() => {
-    if (isOpen) {
+    if (!isOpen) return;
+
+    const lastMessage = messages[messages.length - 1];
+    if (lastMessage?.role === "assistant" && messages.length > 1) {
+      lastMessageRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
       scrollToBottom();
+    }
+  }, [isOpen, messages, isLoading]);
+
+  useEffect(() => {
+    if (isOpen) {
       setTimeout(() => inputRef.current?.focus(), 150);
     }
-  }, [isOpen, messages]);
+  }, [isOpen]);
 
   const handleSendMessage = async (textToSend?: string) => {
     const messageText = (textToSend || inputValue).trim();
     if (!messageText || isLoading) return;
 
+    msgCounterRef.current += 1;
+    const currentId = `msg-${msgCounterRef.current}`;
+    const currentTime = new Intl.DateTimeFormat([], { hour: "2-digit", minute: "2-digit" }).format(new Date());
+
     const userMessage: Message = {
-      id: Date.now().toString(),
+      id: currentId,
       role: "user",
       content: messageText,
-      timestamp: new Date().toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
+      timestamp: currentTime,
     };
 
-    setMessages((prev) => [...prev, userMessage]);
+    const newMessages = [...messages, userMessage];
+    setMessages(newMessages);
     setInputValue("");
     setIsLoading(true);
 
@@ -104,7 +114,7 @@ export default function AIChatbot({ isOpen, onToggle }: AIChatbotProps) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          messages: [...messages, userMessage].map((m) => ({
+          messages: newMessages.map((m) => ({
             role: m.role,
             content: m.content,
           })),
@@ -112,30 +122,26 @@ export default function AIChatbot({ isOpen, onToggle }: AIChatbotProps) {
       });
 
       const data = await response.json();
+      msgCounterRef.current += 1;
 
       const aiReply: Message = {
-        id: (Date.now() + 1).toString(),
+        id: `msg-${msgCounterRef.current}`,
         role: "assistant",
         content:
           data.reply ||
           `I apologize, I could not complete that response. Please reach out to ${portfolioData.personal.name.split(" ")[0]} directly at ${portfolioData.personal.email}!`,
-        timestamp: new Date().toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
+        timestamp: new Intl.DateTimeFormat([], { hour: "2-digit", minute: "2-digit" }).format(new Date()),
       };
 
       setMessages((prev) => [...prev, aiReply]);
     } catch (error) {
-      console.error("Chatbot request error:", error);
+      console.error("Gemini Chatbot request error:", error);
+      msgCounterRef.current += 1;
       const errorReply: Message = {
-        id: (Date.now() + 1).toString(),
+        id: `msg-${msgCounterRef.current}`,
         role: "assistant",
-        content: `An error occurred while connecting to the assistant. You can contact ${portfolioData.personal.name.split(" ")[0]} directly at **${portfolioData.personal.email}**!`,
-        timestamp: new Date().toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
+        content: `An error occurred while connecting to the Gemini assistant. You can contact ${portfolioData.personal.name.split(" ")[0]} directly at **${portfolioData.personal.email}**!`,
+        timestamp: new Intl.DateTimeFormat([], { hour: "2-digit", minute: "2-digit" }).format(new Date()),
       };
       setMessages((prev) => [...prev, errorReply]);
     } finally {
@@ -148,7 +154,7 @@ export default function AIChatbot({ isOpen, onToggle }: AIChatbotProps) {
       {
         id: "welcome-reset",
         role: "assistant",
-        content: `Chat cleared! Ask me anything about ${portfolioData.personal.name}'s background, engineering projects, tech stack, or full-time opportunities.`,
+        content: `Chat session reset! Ask me anything about ${portfolioData.personal.name}'s architecture decisions, full-stack projects, or engineering background.`,
         timestamp: new Date().toLocaleTimeString([], {
           hour: "2-digit",
           minute: "2-digit",
@@ -163,7 +169,6 @@ export default function AIChatbot({ isOpen, onToggle }: AIChatbotProps) {
     setTimeout(() => setCopiedId(null), 2000);
   };
 
-  // Simple Markdown Formatter Helper
   const formatMarkdown = (text: string) => {
     const boldFormatted = text.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
     const linkFormatted = boldFormatted.replace(
@@ -203,7 +208,7 @@ export default function AIChatbot({ isOpen, onToggle }: AIChatbotProps) {
 
   return (
     <>
-      {/* Floating Trigger Button (Shown once hero banner has ended or when chat is open) */}
+      {/* Floating Spark Trigger Button */}
       <AnimatePresence>
         {(isPastHero || isOpen) && (
           <motion.div
@@ -214,22 +219,20 @@ export default function AIChatbot({ isOpen, onToggle }: AIChatbotProps) {
             className="fixed bottom-5 right-5 z-[60]"
           >
             <div className="relative group">
-              {/* Hover Tooltip */}
               {!isOpen && (
                 <div
                   className="absolute right-full mr-3 top-1/2 -translate-y-1/2 hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/90 backdrop-blur-md border text-xs font-mono shadow-xl whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all pointer-events-none"
                   style={{ borderColor: `${ACCENT}4D`, color: ACCENT }}
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Ask AI Assistant</span>
+                  <span>Ask AI Chatbot</span>
                 </div>
               )}
 
-              {/* Floating Pill / Spark Button */}
               <button
                 type="button"
                 onClick={onToggle}
-                aria-label="Toggle AI Assistant"
+                aria-label="Toggle AI Chatbot"
                 className="relative flex items-center justify-center w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#080808] border text-white hover:scale-105 active:scale-95 transition-all duration-300 focus:outline-none shadow-[0_0_20px_rgba(204,255,0,0.25)]"
                 style={{
                   borderColor: isOpen ? "#ffffff33" : `${ACCENT}66`,
@@ -252,7 +255,7 @@ export default function AIChatbot({ isOpen, onToggle }: AIChatbotProps) {
         )}
       </AnimatePresence>
 
-      {/* Floating Chat Card (Z-index 60: sits above navbar and content) */}
+      {/* Floating Chat Modal */}
       <AnimatePresence>
         {isOpen && (
           <motion.aside
@@ -260,9 +263,9 @@ export default function AIChatbot({ isOpen, onToggle }: AIChatbotProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 25, scale: 0.96 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="fixed bottom-20 sm:bottom-22 right-3 sm:right-6 z-[60] w-[calc(100vw-1.5rem)] sm:w-[410px] max-h-[calc(100dvh-6.5rem)] sm:max-h-[580px] h-[75vh] rounded-3xl bg-[#080808]/98 backdrop-blur-2xl border border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.95)] flex flex-col overflow-hidden"
+            className="fixed bottom-20 sm:bottom-22 right-3 sm:right-6 z-[60] w-[calc(100vw-1.5rem)] sm:w-[420px] max-h-[calc(100dvh-6.5rem)] sm:max-h-[590px] h-[75vh] rounded-3xl bg-[#080808]/98 backdrop-blur-2xl border border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.95)] flex flex-col overflow-hidden"
           >
-            {/* Chat Header */}
+            {/* Header */}
             <div className="px-4 py-3.5 bg-white/[0.02] border-b border-white/[0.08] flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="relative">
@@ -287,7 +290,7 @@ export default function AIChatbot({ isOpen, onToggle }: AIChatbotProps) {
                       className="text-[9px] font-mono px-1.5 py-0.2 rounded border"
                       style={{ borderColor: `${ACCENT}4D`, color: ACCENT, backgroundColor: `${ACCENT}0D` }}
                     >
-                      AI Online
+                      Gemini Live
                     </span>
                   </div>
                   <p className="text-[11px] text-gray-400">
@@ -296,7 +299,7 @@ export default function AIChatbot({ isOpen, onToggle }: AIChatbotProps) {
                 </div>
               </div>
 
-              {/* Header Action Buttons */}
+              {/* Action Buttons */}
               <div className="flex items-center gap-1">
                 <button
                   type="button"
@@ -318,12 +321,13 @@ export default function AIChatbot({ isOpen, onToggle }: AIChatbotProps) {
               </div>
             </div>
 
-            {/* Messages Body */}
+            {/* Chat History List */}
             <div className="flex-1 overflow-y-auto p-4 space-y-3.5 text-xs sm:text-sm [scrollbar-width:thin] [scrollbar-color:#333_transparent]">
-              {messages.map((message) => (
+              {messages.map((message, index) => (
                 <div
                   key={message.id}
-                  className={`flex gap-2.5 ${
+                  ref={index === messages.length - 1 ? lastMessageRef : null}
+                  className={`flex gap-2.5 scroll-mt-3 ${
                     message.role === "user" ? "justify-end" : "justify-start"
                   }`}
                 >
@@ -386,7 +390,7 @@ export default function AIChatbot({ isOpen, onToggle }: AIChatbotProps) {
                 </div>
               ))}
 
-              {/* Typing Indicator */}
+              {/* Typing Animation */}
               {isLoading && (
                 <div className="flex items-center gap-2.5 text-gray-400">
                   <div
@@ -415,7 +419,7 @@ export default function AIChatbot({ isOpen, onToggle }: AIChatbotProps) {
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Suggested Question Chips */}
+            {/* Suggested Chips */}
             <div className="px-3.5 py-2 border-t border-white/[0.06] bg-white/[0.01]">
               <div className="flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden text-[11px]">
                 {suggestedQuestions.map((q) => (
@@ -432,7 +436,7 @@ export default function AIChatbot({ isOpen, onToggle }: AIChatbotProps) {
               </div>
             </div>
 
-            {/* Chat Input Bar */}
+            {/* Input Bar */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -445,7 +449,7 @@ export default function AIChatbot({ isOpen, onToggle }: AIChatbotProps) {
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Ask about Seemab's projects, skills..."
+                placeholder="Ask AI Chatbot about Seemab's architecture, projects..."
                 disabled={isLoading}
                 className="flex-1 bg-black/70 border border-white/10 focus:border-[#ccff00] focus:ring-1 focus:ring-[#ccff00] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none transition-colors disabled:opacity-50"
               />
